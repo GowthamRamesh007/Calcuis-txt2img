@@ -4,7 +4,7 @@ from diffusers import Lumina2Pipeline
 from PIL import Image
 import io
 
-@st.cache_resource(show_spinner="Loading Lumina2 model...")
+@st.cache_resource(show_spinner="Initiating the model... Please wait.")
 def load_pipeline():
     pipe = Lumina2Pipeline.from_pretrained(
         "Alpha-VLLM/Lumina-Image-2.0",
@@ -13,11 +13,11 @@ def load_pipeline():
     #pipe.enable_model_cpu_offload()  
     return pipe
 
-st.set_page_config(page_title="Lumina2 Image Generator", layout="centered")
+st.set_page_config(page_title="Image Generator", layout="centered")
 
-st.title("🖼️ Lumina2 Image Generator")
+st.title("🖼️ Image Generator")
 st.markdown("""
-Enter a detailed prompt to generate a high-quality, photorealistic image using **Lumina Image 2.0** by Alpha-VLLM.
+Enter a detailed prompt to generate a high-quality, photorealistic image.
 """)
 
 pipe = load_pipeline()
@@ -54,6 +54,7 @@ if submitted:
         st.download_button(
             label="📥 Download Image",
             data=img_byte_arr.getvalue(),
-            file_name="lumina_generated_image.png",
+            file_name="generated_image.png",
             mime="image/png"
         )
+        
